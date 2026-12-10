@@ -15,7 +15,7 @@ var _ = utilities.GetEnvOrDefault
 
 // An identity that have access to the key vault. All identities in the array must use the same tenant ID as the key vault's tenant ID.
 type AccessPolicyEntry struct {
-	//  Application ID of the client making request on behalf of a principal
+	// Application ID of the client making request on behalf of a principal
 	ApplicationId *string `pulumi:"applicationId"`
 	// The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID must be unique for the list of access policies.
 	ObjectId string `pulumi:"objectId"`
@@ -38,7 +38,7 @@ type AccessPolicyEntryInput interface {
 
 // An identity that have access to the key vault. All identities in the array must use the same tenant ID as the key vault's tenant ID.
 type AccessPolicyEntryArgs struct {
-	//  Application ID of the client making request on behalf of a principal
+	// Application ID of the client making request on behalf of a principal
 	ApplicationId pulumi.StringPtrInput `pulumi:"applicationId"`
 	// The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID must be unique for the list of access policies.
 	ObjectId pulumi.StringInput `pulumi:"objectId"`
@@ -206,7 +206,7 @@ func (o AccessPolicyEntryArrayOutput) Index(i pulumi.IntInput) AccessPolicyEntry
 
 // An identity that have access to the key vault. All identities in the array must use the same tenant ID as the key vault's tenant ID.
 type AccessPolicyEntryResponse struct {
-	//  Application ID of the client making request on behalf of a principal
+	// Application ID of the client making request on behalf of a principal
 	ApplicationId *string `pulumi:"applicationId"`
 	// The object ID of a user, service principal or security group in the Azure Active Directory tenant for the vault. The object ID must be unique for the list of access policies.
 	ObjectId string `pulumi:"objectId"`
@@ -2113,6 +2113,8 @@ type MHSMNetworkRuleSet struct {
 	DefaultAction *string `pulumi:"defaultAction"`
 	// The list of IP address rules.
 	IpRules []MHSMIPRule `pulumi:"ipRules"`
+	// The list of service tags.
+	ServiceTags []MHSMServiceTagRule `pulumi:"serviceTags"`
 	// The list of virtual network rules.
 	VirtualNetworkRules []MHSMVirtualNetworkRule `pulumi:"virtualNetworkRules"`
 }
@@ -2136,6 +2138,8 @@ type MHSMNetworkRuleSetArgs struct {
 	DefaultAction pulumi.StringPtrInput `pulumi:"defaultAction"`
 	// The list of IP address rules.
 	IpRules MHSMIPRuleArrayInput `pulumi:"ipRules"`
+	// The list of service tags.
+	ServiceTags MHSMServiceTagRuleArrayInput `pulumi:"serviceTags"`
 	// The list of virtual network rules.
 	VirtualNetworkRules MHSMVirtualNetworkRuleArrayInput `pulumi:"virtualNetworkRules"`
 }
@@ -2233,6 +2237,11 @@ func (o MHSMNetworkRuleSetOutput) IpRules() MHSMIPRuleArrayOutput {
 	return o.ApplyT(func(v MHSMNetworkRuleSet) []MHSMIPRule { return v.IpRules }).(MHSMIPRuleArrayOutput)
 }
 
+// The list of service tags.
+func (o MHSMNetworkRuleSetOutput) ServiceTags() MHSMServiceTagRuleArrayOutput {
+	return o.ApplyT(func(v MHSMNetworkRuleSet) []MHSMServiceTagRule { return v.ServiceTags }).(MHSMServiceTagRuleArrayOutput)
+}
+
 // The list of virtual network rules.
 func (o MHSMNetworkRuleSetOutput) VirtualNetworkRules() MHSMVirtualNetworkRuleArrayOutput {
 	return o.ApplyT(func(v MHSMNetworkRuleSet) []MHSMVirtualNetworkRule { return v.VirtualNetworkRules }).(MHSMVirtualNetworkRuleArrayOutput)
@@ -2292,6 +2301,16 @@ func (o MHSMNetworkRuleSetPtrOutput) IpRules() MHSMIPRuleArrayOutput {
 	}).(MHSMIPRuleArrayOutput)
 }
 
+// The list of service tags.
+func (o MHSMNetworkRuleSetPtrOutput) ServiceTags() MHSMServiceTagRuleArrayOutput {
+	return o.ApplyT(func(v *MHSMNetworkRuleSet) []MHSMServiceTagRule {
+		if v == nil {
+			return nil
+		}
+		return v.ServiceTags
+	}).(MHSMServiceTagRuleArrayOutput)
+}
+
 // The list of virtual network rules.
 func (o MHSMNetworkRuleSetPtrOutput) VirtualNetworkRules() MHSMVirtualNetworkRuleArrayOutput {
 	return o.ApplyT(func(v *MHSMNetworkRuleSet) []MHSMVirtualNetworkRule {
@@ -2310,6 +2329,8 @@ type MHSMNetworkRuleSetResponse struct {
 	DefaultAction *string `pulumi:"defaultAction"`
 	// The list of IP address rules.
 	IpRules []MHSMIPRuleResponse `pulumi:"ipRules"`
+	// The list of service tags.
+	ServiceTags []MHSMServiceTagRuleResponse `pulumi:"serviceTags"`
 	// The list of virtual network rules.
 	VirtualNetworkRules []MHSMVirtualNetworkRuleResponse `pulumi:"virtualNetworkRules"`
 }
@@ -2342,6 +2363,11 @@ func (o MHSMNetworkRuleSetResponseOutput) DefaultAction() pulumi.StringPtrOutput
 // The list of IP address rules.
 func (o MHSMNetworkRuleSetResponseOutput) IpRules() MHSMIPRuleResponseArrayOutput {
 	return o.ApplyT(func(v MHSMNetworkRuleSetResponse) []MHSMIPRuleResponse { return v.IpRules }).(MHSMIPRuleResponseArrayOutput)
+}
+
+// The list of service tags.
+func (o MHSMNetworkRuleSetResponseOutput) ServiceTags() MHSMServiceTagRuleResponseArrayOutput {
+	return o.ApplyT(func(v MHSMNetworkRuleSetResponse) []MHSMServiceTagRuleResponse { return v.ServiceTags }).(MHSMServiceTagRuleResponseArrayOutput)
 }
 
 // The list of virtual network rules.
@@ -2401,6 +2427,16 @@ func (o MHSMNetworkRuleSetResponsePtrOutput) IpRules() MHSMIPRuleResponseArrayOu
 		}
 		return v.IpRules
 	}).(MHSMIPRuleResponseArrayOutput)
+}
+
+// The list of service tags.
+func (o MHSMNetworkRuleSetResponsePtrOutput) ServiceTags() MHSMServiceTagRuleResponseArrayOutput {
+	return o.ApplyT(func(v *MHSMNetworkRuleSetResponse) []MHSMServiceTagRuleResponse {
+		if v == nil {
+			return nil
+		}
+		return v.ServiceTags
+	}).(MHSMServiceTagRuleResponseArrayOutput)
 }
 
 // The list of virtual network rules.
@@ -2821,6 +2857,152 @@ func (o MHSMPrivateLinkServiceConnectionStateResponsePtrOutput) Status() pulumi.
 		}
 		return v.Status
 	}).(pulumi.StringPtrOutput)
+}
+
+// A rule governing the accessibility of a managed hsm pool from a specific service tags.
+type MHSMServiceTagRule struct {
+	// Name of the service tag.
+	Tag string `pulumi:"tag"`
+}
+
+// MHSMServiceTagRuleInput is an input type that accepts MHSMServiceTagRuleArgs and MHSMServiceTagRuleOutput values.
+// You can construct a concrete instance of `MHSMServiceTagRuleInput` via:
+//
+//	MHSMServiceTagRuleArgs{...}
+type MHSMServiceTagRuleInput interface {
+	pulumi.Input
+
+	ToMHSMServiceTagRuleOutput() MHSMServiceTagRuleOutput
+	ToMHSMServiceTagRuleOutputWithContext(context.Context) MHSMServiceTagRuleOutput
+}
+
+// A rule governing the accessibility of a managed hsm pool from a specific service tags.
+type MHSMServiceTagRuleArgs struct {
+	// Name of the service tag.
+	Tag pulumi.StringInput `pulumi:"tag"`
+}
+
+func (MHSMServiceTagRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*MHSMServiceTagRule)(nil)).Elem()
+}
+
+func (i MHSMServiceTagRuleArgs) ToMHSMServiceTagRuleOutput() MHSMServiceTagRuleOutput {
+	return i.ToMHSMServiceTagRuleOutputWithContext(context.Background())
+}
+
+func (i MHSMServiceTagRuleArgs) ToMHSMServiceTagRuleOutputWithContext(ctx context.Context) MHSMServiceTagRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MHSMServiceTagRuleOutput)
+}
+
+// MHSMServiceTagRuleArrayInput is an input type that accepts MHSMServiceTagRuleArray and MHSMServiceTagRuleArrayOutput values.
+// You can construct a concrete instance of `MHSMServiceTagRuleArrayInput` via:
+//
+//	MHSMServiceTagRuleArray{ MHSMServiceTagRuleArgs{...} }
+type MHSMServiceTagRuleArrayInput interface {
+	pulumi.Input
+
+	ToMHSMServiceTagRuleArrayOutput() MHSMServiceTagRuleArrayOutput
+	ToMHSMServiceTagRuleArrayOutputWithContext(context.Context) MHSMServiceTagRuleArrayOutput
+}
+
+type MHSMServiceTagRuleArray []MHSMServiceTagRuleInput
+
+func (MHSMServiceTagRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MHSMServiceTagRule)(nil)).Elem()
+}
+
+func (i MHSMServiceTagRuleArray) ToMHSMServiceTagRuleArrayOutput() MHSMServiceTagRuleArrayOutput {
+	return i.ToMHSMServiceTagRuleArrayOutputWithContext(context.Background())
+}
+
+func (i MHSMServiceTagRuleArray) ToMHSMServiceTagRuleArrayOutputWithContext(ctx context.Context) MHSMServiceTagRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(MHSMServiceTagRuleArrayOutput)
+}
+
+// A rule governing the accessibility of a managed hsm pool from a specific service tags.
+type MHSMServiceTagRuleOutput struct{ *pulumi.OutputState }
+
+func (MHSMServiceTagRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MHSMServiceTagRule)(nil)).Elem()
+}
+
+func (o MHSMServiceTagRuleOutput) ToMHSMServiceTagRuleOutput() MHSMServiceTagRuleOutput {
+	return o
+}
+
+func (o MHSMServiceTagRuleOutput) ToMHSMServiceTagRuleOutputWithContext(ctx context.Context) MHSMServiceTagRuleOutput {
+	return o
+}
+
+// Name of the service tag.
+func (o MHSMServiceTagRuleOutput) Tag() pulumi.StringOutput {
+	return o.ApplyT(func(v MHSMServiceTagRule) string { return v.Tag }).(pulumi.StringOutput)
+}
+
+type MHSMServiceTagRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (MHSMServiceTagRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MHSMServiceTagRule)(nil)).Elem()
+}
+
+func (o MHSMServiceTagRuleArrayOutput) ToMHSMServiceTagRuleArrayOutput() MHSMServiceTagRuleArrayOutput {
+	return o
+}
+
+func (o MHSMServiceTagRuleArrayOutput) ToMHSMServiceTagRuleArrayOutputWithContext(ctx context.Context) MHSMServiceTagRuleArrayOutput {
+	return o
+}
+
+func (o MHSMServiceTagRuleArrayOutput) Index(i pulumi.IntInput) MHSMServiceTagRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) MHSMServiceTagRule {
+		return vs[0].([]MHSMServiceTagRule)[vs[1].(int)]
+	}).(MHSMServiceTagRuleOutput)
+}
+
+// A rule governing the accessibility of a managed hsm pool from a specific service tags.
+type MHSMServiceTagRuleResponse struct {
+	// Name of the service tag.
+	Tag string `pulumi:"tag"`
+}
+
+// A rule governing the accessibility of a managed hsm pool from a specific service tags.
+type MHSMServiceTagRuleResponseOutput struct{ *pulumi.OutputState }
+
+func (MHSMServiceTagRuleResponseOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*MHSMServiceTagRuleResponse)(nil)).Elem()
+}
+
+func (o MHSMServiceTagRuleResponseOutput) ToMHSMServiceTagRuleResponseOutput() MHSMServiceTagRuleResponseOutput {
+	return o
+}
+
+func (o MHSMServiceTagRuleResponseOutput) ToMHSMServiceTagRuleResponseOutputWithContext(ctx context.Context) MHSMServiceTagRuleResponseOutput {
+	return o
+}
+
+// Name of the service tag.
+func (o MHSMServiceTagRuleResponseOutput) Tag() pulumi.StringOutput {
+	return o.ApplyT(func(v MHSMServiceTagRuleResponse) string { return v.Tag }).(pulumi.StringOutput)
+}
+
+type MHSMServiceTagRuleResponseArrayOutput struct{ *pulumi.OutputState }
+
+func (MHSMServiceTagRuleResponseArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]MHSMServiceTagRuleResponse)(nil)).Elem()
+}
+
+func (o MHSMServiceTagRuleResponseArrayOutput) ToMHSMServiceTagRuleResponseArrayOutput() MHSMServiceTagRuleResponseArrayOutput {
+	return o
+}
+
+func (o MHSMServiceTagRuleResponseArrayOutput) ToMHSMServiceTagRuleResponseArrayOutputWithContext(ctx context.Context) MHSMServiceTagRuleResponseArrayOutput {
+	return o
+}
+
+func (o MHSMServiceTagRuleResponseArrayOutput) Index(i pulumi.IntInput) MHSMServiceTagRuleResponseOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) MHSMServiceTagRuleResponse {
+		return vs[0].([]MHSMServiceTagRuleResponse)[vs[1].(int)]
+	}).(MHSMServiceTagRuleResponseOutput)
 }
 
 // A rule governing the accessibility of a managed hsm pool from a specific virtual network.
@@ -5663,23 +5845,23 @@ func (o SkuResponseOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v SkuResponse) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Metadata pertaining to creation and last modification of the key vault resource.
+// Metadata pertaining to creation and last modification of the resource.
 type SystemDataResponse struct {
-	// The timestamp of the key vault resource creation (UTC).
+	// The timestamp of resource creation (UTC).
 	CreatedAt *string `pulumi:"createdAt"`
-	// The identity that created the key vault resource.
+	// The identity that created the resource.
 	CreatedBy *string `pulumi:"createdBy"`
-	// The type of identity that created the key vault resource.
+	// The type of identity that created the resource.
 	CreatedByType *string `pulumi:"createdByType"`
-	// The timestamp of the key vault resource last modification (UTC).
+	// The timestamp of resource last modification (UTC)
 	LastModifiedAt *string `pulumi:"lastModifiedAt"`
-	// The identity that last modified the key vault resource.
+	// The identity that last modified the resource.
 	LastModifiedBy *string `pulumi:"lastModifiedBy"`
-	// The type of identity that last modified the key vault resource.
+	// The type of identity that last modified the resource.
 	LastModifiedByType *string `pulumi:"lastModifiedByType"`
 }
 
-// Metadata pertaining to creation and last modification of the key vault resource.
+// Metadata pertaining to creation and last modification of the resource.
 type SystemDataResponseOutput struct{ *pulumi.OutputState }
 
 func (SystemDataResponseOutput) ElementType() reflect.Type {
@@ -5694,32 +5876,32 @@ func (o SystemDataResponseOutput) ToSystemDataResponseOutputWithContext(ctx cont
 	return o
 }
 
-// The timestamp of the key vault resource creation (UTC).
+// The timestamp of resource creation (UTC).
 func (o SystemDataResponseOutput) CreatedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SystemDataResponse) *string { return v.CreatedAt }).(pulumi.StringPtrOutput)
 }
 
-// The identity that created the key vault resource.
+// The identity that created the resource.
 func (o SystemDataResponseOutput) CreatedBy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SystemDataResponse) *string { return v.CreatedBy }).(pulumi.StringPtrOutput)
 }
 
-// The type of identity that created the key vault resource.
+// The type of identity that created the resource.
 func (o SystemDataResponseOutput) CreatedByType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SystemDataResponse) *string { return v.CreatedByType }).(pulumi.StringPtrOutput)
 }
 
-// The timestamp of the key vault resource last modification (UTC).
+// The timestamp of resource last modification (UTC)
 func (o SystemDataResponseOutput) LastModifiedAt() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SystemDataResponse) *string { return v.LastModifiedAt }).(pulumi.StringPtrOutput)
 }
 
-// The identity that last modified the key vault resource.
+// The identity that last modified the resource.
 func (o SystemDataResponseOutput) LastModifiedBy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SystemDataResponse) *string { return v.LastModifiedBy }).(pulumi.StringPtrOutput)
 }
 
-// The type of identity that last modified the key vault resource.
+// The type of identity that last modified the resource.
 func (o SystemDataResponseOutput) LastModifiedByType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SystemDataResponse) *string { return v.LastModifiedByType }).(pulumi.StringPtrOutput)
 }
@@ -6045,10 +6227,6 @@ func (val *VaultProperties) Defaults() *VaultProperties {
 		return nil
 	}
 	tmp := *val
-	if tmp.EnableRbacAuthorization == nil {
-		enableRbacAuthorization_ := false
-		tmp.EnableRbacAuthorization = &enableRbacAuthorization_
-	}
 	if tmp.EnableSoftDelete == nil {
 		enableSoftDelete_ := true
 		tmp.EnableSoftDelete = &enableSoftDelete_
@@ -6124,9 +6302,6 @@ func (val *VaultPropertiesArgs) Defaults() *VaultPropertiesArgs {
 		return nil
 	}
 	tmp := *val
-	if tmp.EnableRbacAuthorization == nil {
-		tmp.EnableRbacAuthorization = pulumi.BoolPtr(false)
-	}
 	if tmp.EnableSoftDelete == nil {
 		tmp.EnableSoftDelete = pulumi.BoolPtr(true)
 	}
@@ -6283,10 +6458,6 @@ func (val *VaultPropertiesResponse) Defaults() *VaultPropertiesResponse {
 		return nil
 	}
 	tmp := *val
-	if tmp.EnableRbacAuthorization == nil {
-		enableRbacAuthorization_ := false
-		tmp.EnableRbacAuthorization = &enableRbacAuthorization_
-	}
 	if tmp.EnableSoftDelete == nil {
 		enableSoftDelete_ := true
 		tmp.EnableSoftDelete = &enableSoftDelete_
@@ -6625,6 +6796,10 @@ func init() {
 	pulumi.RegisterOutputType(MHSMPrivateLinkServiceConnectionStatePtrOutput{})
 	pulumi.RegisterOutputType(MHSMPrivateLinkServiceConnectionStateResponseOutput{})
 	pulumi.RegisterOutputType(MHSMPrivateLinkServiceConnectionStateResponsePtrOutput{})
+	pulumi.RegisterOutputType(MHSMServiceTagRuleOutput{})
+	pulumi.RegisterOutputType(MHSMServiceTagRuleArrayOutput{})
+	pulumi.RegisterOutputType(MHSMServiceTagRuleResponseOutput{})
+	pulumi.RegisterOutputType(MHSMServiceTagRuleResponseArrayOutput{})
 	pulumi.RegisterOutputType(MHSMVirtualNetworkRuleOutput{})
 	pulumi.RegisterOutputType(MHSMVirtualNetworkRuleArrayOutput{})
 	pulumi.RegisterOutputType(MHSMVirtualNetworkRuleResponseOutput{})
