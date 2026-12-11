@@ -13,9 +13,9 @@ import (
 
 // Gets the specified private endpoint connection associated with the managed HSM Pool.
 //
-// Uses Azure REST API version 2024-11-01.
+// Uses Azure REST API version 2026-02-01.
 //
-// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 func LookupMHSMPrivateEndpointConnection(ctx *pulumi.Context, args *LookupMHSMPrivateEndpointConnectionArgs, opts ...pulumi.InvokeOption) (*LookupMHSMPrivateEndpointConnectionResult, error) {
 	opts = utilities.PkgInvokeDefaultOpts(opts)
 	var rv LookupMHSMPrivateEndpointConnectionResult
@@ -27,11 +27,11 @@ func LookupMHSMPrivateEndpointConnection(ctx *pulumi.Context, args *LookupMHSMPr
 }
 
 type LookupMHSMPrivateEndpointConnectionArgs struct {
-	// Name of the managed HSM Pool
+	// The name of the managed HSM Pool.
 	Name string `pulumi:"name"`
 	// Name of the private endpoint connection associated with the managed hsm pool.
 	PrivateEndpointConnectionName string `pulumi:"privateEndpointConnectionName"`
-	// Name of the resource group that contains the managed HSM pool.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName string `pulumi:"resourceGroupName"`
 }
 
@@ -41,13 +41,13 @@ type LookupMHSMPrivateEndpointConnectionResult struct {
 	AzureApiVersion string `pulumi:"azureApiVersion"`
 	// Modified whenever there is a change in the state of private endpoint connection.
 	Etag *string `pulumi:"etag"`
-	// The Azure Resource Manager resource ID for the managed HSM Pool.
+	// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 	Id string `pulumi:"id"`
-	// Managed service identity (system assigned and/or user assigned identities)
+	// Managed service identity
 	Identity *ManagedServiceIdentityResponse `pulumi:"identity"`
-	// The supported Azure location where the managed HSM Pool should be created.
+	// The geo-location where the resource lives
 	Location *string `pulumi:"location"`
-	// The name of the managed HSM Pool.
+	// The name of the resource
 	Name string `pulumi:"name"`
 	// Properties of the private endpoint object.
 	PrivateEndpoint *MHSMPrivateEndpointResponse `pulumi:"privateEndpoint"`
@@ -57,11 +57,11 @@ type LookupMHSMPrivateEndpointConnectionResult struct {
 	ProvisioningState string `pulumi:"provisioningState"`
 	// SKU details
 	Sku *ManagedHsmSkuResponse `pulumi:"sku"`
-	// Metadata pertaining to creation and last modification of the key vault resource.
+	// Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData SystemDataResponse `pulumi:"systemData"`
-	// Resource tags
+	// Resource tags.
 	Tags map[string]string `pulumi:"tags"`
-	// The resource type of the managed HSM Pool.
+	// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type string `pulumi:"type"`
 }
 
@@ -71,11 +71,11 @@ func LookupMHSMPrivateEndpointConnectionOutput(ctx *pulumi.Context, args LookupM
 }
 
 type LookupMHSMPrivateEndpointConnectionOutputArgs struct {
-	// Name of the managed HSM Pool
+	// The name of the managed HSM Pool.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Name of the private endpoint connection associated with the managed hsm pool.
 	PrivateEndpointConnectionName pulumi.StringInput `pulumi:"privateEndpointConnectionName"`
-	// Name of the resource group that contains the managed HSM pool.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName pulumi.StringInput `pulumi:"resourceGroupName"`
 }
 
@@ -108,22 +108,22 @@ func (o LookupMHSMPrivateEndpointConnectionResultOutput) Etag() pulumi.StringPtr
 	return o.ApplyT(func(v LookupMHSMPrivateEndpointConnectionResult) *string { return v.Etag }).(pulumi.StringPtrOutput)
 }
 
-// The Azure Resource Manager resource ID for the managed HSM Pool.
+// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 func (o LookupMHSMPrivateEndpointConnectionResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMHSMPrivateEndpointConnectionResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Managed service identity (system assigned and/or user assigned identities)
+// Managed service identity
 func (o LookupMHSMPrivateEndpointConnectionResultOutput) Identity() ManagedServiceIdentityResponsePtrOutput {
 	return o.ApplyT(func(v LookupMHSMPrivateEndpointConnectionResult) *ManagedServiceIdentityResponse { return v.Identity }).(ManagedServiceIdentityResponsePtrOutput)
 }
 
-// The supported Azure location where the managed HSM Pool should be created.
+// The geo-location where the resource lives
 func (o LookupMHSMPrivateEndpointConnectionResultOutput) Location() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupMHSMPrivateEndpointConnectionResult) *string { return v.Location }).(pulumi.StringPtrOutput)
 }
 
-// The name of the managed HSM Pool.
+// The name of the resource
 func (o LookupMHSMPrivateEndpointConnectionResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMHSMPrivateEndpointConnectionResult) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -152,17 +152,17 @@ func (o LookupMHSMPrivateEndpointConnectionResultOutput) Sku() ManagedHsmSkuResp
 	return o.ApplyT(func(v LookupMHSMPrivateEndpointConnectionResult) *ManagedHsmSkuResponse { return v.Sku }).(ManagedHsmSkuResponsePtrOutput)
 }
 
-// Metadata pertaining to creation and last modification of the key vault resource.
+// Azure Resource Manager metadata containing createdBy and modifiedBy information.
 func (o LookupMHSMPrivateEndpointConnectionResultOutput) SystemData() SystemDataResponseOutput {
 	return o.ApplyT(func(v LookupMHSMPrivateEndpointConnectionResult) SystemDataResponse { return v.SystemData }).(SystemDataResponseOutput)
 }
 
-// Resource tags
+// Resource tags.
 func (o LookupMHSMPrivateEndpointConnectionResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupMHSMPrivateEndpointConnectionResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The resource type of the managed HSM Pool.
+// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 func (o LookupMHSMPrivateEndpointConnectionResultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupMHSMPrivateEndpointConnectionResult) string { return v.Type }).(pulumi.StringOutput)
 }

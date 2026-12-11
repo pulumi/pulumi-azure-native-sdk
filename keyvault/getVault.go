@@ -13,9 +13,9 @@ import (
 
 // Gets the specified Azure key vault.
 //
-// Uses Azure REST API version 2024-11-01.
+// Uses Azure REST API version 2026-02-01.
 //
-// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 func LookupVault(ctx *pulumi.Context, args *LookupVaultArgs, opts ...pulumi.InvokeOption) (*LookupVaultResult, error) {
 	opts = utilities.PkgInvokeDefaultOpts(opts)
 	var rv LookupVaultResult
@@ -27,7 +27,7 @@ func LookupVault(ctx *pulumi.Context, args *LookupVaultArgs, opts ...pulumi.Invo
 }
 
 type LookupVaultArgs struct {
-	// The name of the Resource Group to which the vault belongs.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName string `pulumi:"resourceGroupName"`
 	// The name of the vault.
 	VaultName string `pulumi:"vaultName"`
@@ -37,19 +37,19 @@ type LookupVaultArgs struct {
 type LookupVaultResult struct {
 	// The Azure API version of the resource.
 	AzureApiVersion string `pulumi:"azureApiVersion"`
-	// Fully qualified identifier of the key vault resource.
+	// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 	Id string `pulumi:"id"`
 	// Azure location of the key vault resource.
 	Location *string `pulumi:"location"`
-	// Name of the key vault resource.
+	// The name of the resource
 	Name string `pulumi:"name"`
 	// Properties of the vault
 	Properties VaultPropertiesResponse `pulumi:"properties"`
-	// System metadata for the key vault.
+	// Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData SystemDataResponse `pulumi:"systemData"`
 	// Tags assigned to the key vault resource.
 	Tags map[string]string `pulumi:"tags"`
-	// Resource type of the key vault resource.
+	// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type string `pulumi:"type"`
 }
 
@@ -69,7 +69,7 @@ func LookupVaultOutput(ctx *pulumi.Context, args LookupVaultOutputArgs, opts ...
 }
 
 type LookupVaultOutputArgs struct {
-	// The name of the Resource Group to which the vault belongs.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName pulumi.StringInput `pulumi:"resourceGroupName"`
 	// The name of the vault.
 	VaultName pulumi.StringInput `pulumi:"vaultName"`
@@ -99,7 +99,7 @@ func (o LookupVaultResultOutput) AzureApiVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupVaultResult) string { return v.AzureApiVersion }).(pulumi.StringOutput)
 }
 
-// Fully qualified identifier of the key vault resource.
+// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 func (o LookupVaultResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupVaultResult) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -109,7 +109,7 @@ func (o LookupVaultResultOutput) Location() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupVaultResult) *string { return v.Location }).(pulumi.StringPtrOutput)
 }
 
-// Name of the key vault resource.
+// The name of the resource
 func (o LookupVaultResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupVaultResult) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -119,7 +119,7 @@ func (o LookupVaultResultOutput) Properties() VaultPropertiesResponseOutput {
 	return o.ApplyT(func(v LookupVaultResult) VaultPropertiesResponse { return v.Properties }).(VaultPropertiesResponseOutput)
 }
 
-// System metadata for the key vault.
+// Azure Resource Manager metadata containing createdBy and modifiedBy information.
 func (o LookupVaultResultOutput) SystemData() SystemDataResponseOutput {
 	return o.ApplyT(func(v LookupVaultResult) SystemDataResponse { return v.SystemData }).(SystemDataResponseOutput)
 }
@@ -129,7 +129,7 @@ func (o LookupVaultResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupVaultResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Resource type of the key vault resource.
+// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 func (o LookupVaultResultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupVaultResult) string { return v.Type }).(pulumi.StringOutput)
 }
