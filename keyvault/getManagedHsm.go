@@ -13,9 +13,9 @@ import (
 
 // Gets the specified managed HSM Pool.
 //
-// Uses Azure REST API version 2024-11-01.
+// Uses Azure REST API version 2026-02-01.
 //
-// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 func LookupManagedHsm(ctx *pulumi.Context, args *LookupManagedHsmArgs, opts ...pulumi.InvokeOption) (*LookupManagedHsmResult, error) {
 	opts = utilities.PkgInvokeDefaultOpts(opts)
 	var rv LookupManagedHsmResult
@@ -29,7 +29,7 @@ func LookupManagedHsm(ctx *pulumi.Context, args *LookupManagedHsmArgs, opts ...p
 type LookupManagedHsmArgs struct {
 	// The name of the managed HSM Pool.
 	Name string `pulumi:"name"`
-	// Name of the resource group that contains the managed HSM pool.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName string `pulumi:"resourceGroupName"`
 }
 
@@ -37,23 +37,23 @@ type LookupManagedHsmArgs struct {
 type LookupManagedHsmResult struct {
 	// The Azure API version of the resource.
 	AzureApiVersion string `pulumi:"azureApiVersion"`
-	// The Azure Resource Manager resource ID for the managed HSM Pool.
+	// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 	Id string `pulumi:"id"`
-	// Managed service identity (system assigned and/or user assigned identities)
+	// Managed service identity
 	Identity *ManagedServiceIdentityResponse `pulumi:"identity"`
-	// The supported Azure location where the managed HSM Pool should be created.
+	// The geo-location where the resource lives
 	Location *string `pulumi:"location"`
-	// The name of the managed HSM Pool.
+	// The name of the resource
 	Name string `pulumi:"name"`
 	// Properties of the managed HSM
 	Properties ManagedHsmPropertiesResponse `pulumi:"properties"`
 	// SKU details
 	Sku *ManagedHsmSkuResponse `pulumi:"sku"`
-	// Metadata pertaining to creation and last modification of the key vault resource.
+	// Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData SystemDataResponse `pulumi:"systemData"`
-	// Resource tags
+	// Resource tags.
 	Tags map[string]string `pulumi:"tags"`
-	// The resource type of the managed HSM Pool.
+	// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type string `pulumi:"type"`
 }
 
@@ -75,7 +75,7 @@ func LookupManagedHsmOutput(ctx *pulumi.Context, args LookupManagedHsmOutputArgs
 type LookupManagedHsmOutputArgs struct {
 	// The name of the managed HSM Pool.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Name of the resource group that contains the managed HSM pool.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName pulumi.StringInput `pulumi:"resourceGroupName"`
 }
 
@@ -103,22 +103,22 @@ func (o LookupManagedHsmResultOutput) AzureApiVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupManagedHsmResult) string { return v.AzureApiVersion }).(pulumi.StringOutput)
 }
 
-// The Azure Resource Manager resource ID for the managed HSM Pool.
+// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 func (o LookupManagedHsmResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupManagedHsmResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Managed service identity (system assigned and/or user assigned identities)
+// Managed service identity
 func (o LookupManagedHsmResultOutput) Identity() ManagedServiceIdentityResponsePtrOutput {
 	return o.ApplyT(func(v LookupManagedHsmResult) *ManagedServiceIdentityResponse { return v.Identity }).(ManagedServiceIdentityResponsePtrOutput)
 }
 
-// The supported Azure location where the managed HSM Pool should be created.
+// The geo-location where the resource lives
 func (o LookupManagedHsmResultOutput) Location() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupManagedHsmResult) *string { return v.Location }).(pulumi.StringPtrOutput)
 }
 
-// The name of the managed HSM Pool.
+// The name of the resource
 func (o LookupManagedHsmResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupManagedHsmResult) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -133,17 +133,17 @@ func (o LookupManagedHsmResultOutput) Sku() ManagedHsmSkuResponsePtrOutput {
 	return o.ApplyT(func(v LookupManagedHsmResult) *ManagedHsmSkuResponse { return v.Sku }).(ManagedHsmSkuResponsePtrOutput)
 }
 
-// Metadata pertaining to creation and last modification of the key vault resource.
+// Azure Resource Manager metadata containing createdBy and modifiedBy information.
 func (o LookupManagedHsmResultOutput) SystemData() SystemDataResponseOutput {
 	return o.ApplyT(func(v LookupManagedHsmResult) SystemDataResponse { return v.SystemData }).(SystemDataResponseOutput)
 }
 
-// Resource tags
+// Resource tags.
 func (o LookupManagedHsmResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupManagedHsmResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The resource type of the managed HSM Pool.
+// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 func (o LookupManagedHsmResultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupManagedHsmResult) string { return v.Type }).(pulumi.StringOutput)
 }
