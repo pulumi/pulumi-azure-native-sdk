@@ -14,9 +14,9 @@ import (
 
 // Resource information with extended details.
 //
-// Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+// Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 //
-// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 type Secret struct {
 	pulumi.CustomResourceState
 
@@ -24,13 +24,15 @@ type Secret struct {
 	AzureApiVersion pulumi.StringOutput `pulumi:"azureApiVersion"`
 	// Azure location of the key vault resource.
 	Location pulumi.StringOutput `pulumi:"location"`
-	// Name of the key vault resource.
+	// The name of the resource
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Properties of the secret
 	Properties SecretPropertiesResponseOutput `pulumi:"properties"`
+	// Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData SystemDataResponseOutput `pulumi:"systemData"`
 	// Tags assigned to the key vault resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// Resource type of the key vault resource.
+	// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -148,13 +150,13 @@ func (SecretState) ElementType() reflect.Type {
 type secretArgs struct {
 	// Properties of the secret
 	Properties SecretProperties `pulumi:"properties"`
-	// The name of the Resource Group to which the vault belongs.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName string `pulumi:"resourceGroupName"`
-	// Name of the secret. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+	// The name of the secret.
 	SecretName *string `pulumi:"secretName"`
 	// The tags that will be assigned to the secret.
 	Tags map[string]string `pulumi:"tags"`
-	// Name of the vault
+	// The name of the vault.
 	VaultName string `pulumi:"vaultName"`
 }
 
@@ -162,13 +164,13 @@ type secretArgs struct {
 type SecretArgs struct {
 	// Properties of the secret
 	Properties SecretPropertiesInput
-	// The name of the Resource Group to which the vault belongs.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName pulumi.StringInput
-	// Name of the secret. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+	// The name of the secret.
 	SecretName pulumi.StringPtrInput
 	// The tags that will be assigned to the secret.
 	Tags pulumi.StringMapInput
-	// Name of the vault
+	// The name of the vault.
 	VaultName pulumi.StringInput
 }
 
@@ -219,7 +221,7 @@ func (o SecretOutput) Location() pulumi.StringOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringOutput { return v.Location }).(pulumi.StringOutput)
 }
 
-// Name of the key vault resource.
+// The name of the resource
 func (o SecretOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -229,12 +231,17 @@ func (o SecretOutput) Properties() SecretPropertiesResponseOutput {
 	return o.ApplyT(func(v *Secret) SecretPropertiesResponseOutput { return v.Properties }).(SecretPropertiesResponseOutput)
 }
 
+// Azure Resource Manager metadata containing createdBy and modifiedBy information.
+func (o SecretOutput) SystemData() SystemDataResponseOutput {
+	return o.ApplyT(func(v *Secret) SystemDataResponseOutput { return v.SystemData }).(SystemDataResponseOutput)
+}
+
 // Tags assigned to the key vault resource.
 func (o SecretOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Resource type of the key vault resource.
+// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 func (o SecretOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

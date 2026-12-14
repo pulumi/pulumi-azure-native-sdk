@@ -14,9 +14,9 @@ import (
 
 // Resource information with extended details.
 //
-// Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+// Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 //
-// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 type Vault struct {
 	pulumi.CustomResourceState
 
@@ -24,15 +24,15 @@ type Vault struct {
 	AzureApiVersion pulumi.StringOutput `pulumi:"azureApiVersion"`
 	// Azure location of the key vault resource.
 	Location pulumi.StringPtrOutput `pulumi:"location"`
-	// Name of the key vault resource.
+	// The name of the resource
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Properties of the vault
 	Properties VaultPropertiesResponseOutput `pulumi:"properties"`
-	// System metadata for the key vault.
+	// Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData SystemDataResponseOutput `pulumi:"systemData"`
 	// Tags assigned to the key vault resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// Resource type of the key vault resource.
+	// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -153,11 +153,11 @@ type vaultArgs struct {
 	Location *string `pulumi:"location"`
 	// Properties of the vault
 	Properties VaultProperties `pulumi:"properties"`
-	// The name of the Resource Group to which the server belongs.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName string `pulumi:"resourceGroupName"`
 	// The tags that will be assigned to the key vault.
 	Tags map[string]string `pulumi:"tags"`
-	// Name of the vault
+	// The name of the vault.
 	VaultName *string `pulumi:"vaultName"`
 }
 
@@ -167,11 +167,11 @@ type VaultArgs struct {
 	Location pulumi.StringPtrInput
 	// Properties of the vault
 	Properties VaultPropertiesInput
-	// The name of the Resource Group to which the server belongs.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName pulumi.StringInput
 	// The tags that will be assigned to the key vault.
 	Tags pulumi.StringMapInput
-	// Name of the vault
+	// The name of the vault.
 	VaultName pulumi.StringPtrInput
 }
 
@@ -222,7 +222,7 @@ func (o VaultOutput) Location() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Vault) pulumi.StringPtrOutput { return v.Location }).(pulumi.StringPtrOutput)
 }
 
-// Name of the key vault resource.
+// The name of the resource
 func (o VaultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vault) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -232,7 +232,7 @@ func (o VaultOutput) Properties() VaultPropertiesResponseOutput {
 	return o.ApplyT(func(v *Vault) VaultPropertiesResponseOutput { return v.Properties }).(VaultPropertiesResponseOutput)
 }
 
-// System metadata for the key vault.
+// Azure Resource Manager metadata containing createdBy and modifiedBy information.
 func (o VaultOutput) SystemData() SystemDataResponseOutput {
 	return o.ApplyT(func(v *Vault) SystemDataResponseOutput { return v.SystemData }).(SystemDataResponseOutput)
 }
@@ -242,7 +242,7 @@ func (o VaultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Vault) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Resource type of the key vault resource.
+// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 func (o VaultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vault) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

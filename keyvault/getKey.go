@@ -13,9 +13,9 @@ import (
 
 // Gets the current version of the specified key from the specified key vault.
 //
-// Uses Azure REST API version 2024-11-01.
+// Uses Azure REST API version 2026-02-01.
 //
-// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 func LookupKey(ctx *pulumi.Context, args *LookupKeyArgs, opts ...pulumi.InvokeOption) (*LookupKeyResult, error) {
 	opts = utilities.PkgInvokeDefaultOpts(opts)
 	var rv LookupKeyResult
@@ -29,7 +29,7 @@ func LookupKey(ctx *pulumi.Context, args *LookupKeyArgs, opts ...pulumi.InvokeOp
 type LookupKeyArgs struct {
 	// The name of the key to be retrieved.
 	KeyName string `pulumi:"keyName"`
-	// The name of the resource group which contains the specified key vault.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName string `pulumi:"resourceGroupName"`
 	// The name of the vault which contains the key to be retrieved.
 	VaultName string `pulumi:"vaultName"`
@@ -43,7 +43,7 @@ type LookupKeyResult struct {
 	AzureApiVersion string `pulumi:"azureApiVersion"`
 	// The elliptic curve name. For valid values, see JsonWebKeyCurveName. Default for EC and EC-HSM keys is P-256
 	CurveName *string `pulumi:"curveName"`
-	// Fully qualified identifier of the key vault resource.
+	// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 	Id     string   `pulumi:"id"`
 	KeyOps []string `pulumi:"keyOps"`
 	// The key size in bits. For example: 2048, 3072, or 4096 for RSA. Default for RSA and RSA-HSM keys is 2048. Exception made for bring your own key (BYOK), key exchange keys default to 4096.
@@ -54,17 +54,19 @@ type LookupKeyResult struct {
 	KeyUriWithVersion string `pulumi:"keyUriWithVersion"`
 	// The type of the key. For valid values, see JsonWebKeyType.
 	Kty *string `pulumi:"kty"`
-	// Azure location of the key vault resource.
+	// The supported Azure location where the managed HSM Pool should be created.
 	Location string `pulumi:"location"`
-	// Name of the key vault resource.
+	// The name of the resource
 	Name string `pulumi:"name"`
 	// Key release policy in response. It will be used for both output and input. Omitted if empty
 	ReleasePolicy *KeyReleasePolicyResponse `pulumi:"releasePolicy"`
 	// Key rotation policy in response. It will be used for both output and input. Omitted if empty
 	RotationPolicy *RotationPolicyResponse `pulumi:"rotationPolicy"`
-	// Tags assigned to the key vault resource.
+	// Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData SystemDataResponse `pulumi:"systemData"`
+	// Resource tags
 	Tags map[string]string `pulumi:"tags"`
-	// Resource type of the key vault resource.
+	// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type string `pulumi:"type"`
 }
 
@@ -88,7 +90,7 @@ func LookupKeyOutput(ctx *pulumi.Context, args LookupKeyOutputArgs, opts ...pulu
 type LookupKeyOutputArgs struct {
 	// The name of the key to be retrieved.
 	KeyName pulumi.StringInput `pulumi:"keyName"`
-	// The name of the resource group which contains the specified key vault.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName pulumi.StringInput `pulumi:"resourceGroupName"`
 	// The name of the vault which contains the key to be retrieved.
 	VaultName pulumi.StringInput `pulumi:"vaultName"`
@@ -128,7 +130,7 @@ func (o LookupKeyResultOutput) CurveName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupKeyResult) *string { return v.CurveName }).(pulumi.StringPtrOutput)
 }
 
-// Fully qualified identifier of the key vault resource.
+// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
 func (o LookupKeyResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKeyResult) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -157,12 +159,12 @@ func (o LookupKeyResultOutput) Kty() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupKeyResult) *string { return v.Kty }).(pulumi.StringPtrOutput)
 }
 
-// Azure location of the key vault resource.
+// The supported Azure location where the managed HSM Pool should be created.
 func (o LookupKeyResultOutput) Location() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKeyResult) string { return v.Location }).(pulumi.StringOutput)
 }
 
-// Name of the key vault resource.
+// The name of the resource
 func (o LookupKeyResultOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKeyResult) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -177,12 +179,17 @@ func (o LookupKeyResultOutput) RotationPolicy() RotationPolicyResponsePtrOutput 
 	return o.ApplyT(func(v LookupKeyResult) *RotationPolicyResponse { return v.RotationPolicy }).(RotationPolicyResponsePtrOutput)
 }
 
-// Tags assigned to the key vault resource.
+// Azure Resource Manager metadata containing createdBy and modifiedBy information.
+func (o LookupKeyResultOutput) SystemData() SystemDataResponseOutput {
+	return o.ApplyT(func(v LookupKeyResult) SystemDataResponse { return v.SystemData }).(SystemDataResponseOutput)
+}
+
+// Resource tags
 func (o LookupKeyResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v LookupKeyResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Resource type of the key vault resource.
+// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 func (o LookupKeyResultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupKeyResult) string { return v.Type }).(pulumi.StringOutput)
 }

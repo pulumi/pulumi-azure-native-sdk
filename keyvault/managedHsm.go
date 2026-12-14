@@ -14,29 +14,29 @@ import (
 
 // Resource information with extended details.
 //
-// Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+// Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 //
-// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 type ManagedHsm struct {
 	pulumi.CustomResourceState
 
 	// The Azure API version of the resource.
 	AzureApiVersion pulumi.StringOutput `pulumi:"azureApiVersion"`
-	// Managed service identity (system assigned and/or user assigned identities)
+	// Managed service identity
 	Identity ManagedServiceIdentityResponsePtrOutput `pulumi:"identity"`
-	// The supported Azure location where the managed HSM Pool should be created.
+	// The geo-location where the resource lives
 	Location pulumi.StringPtrOutput `pulumi:"location"`
-	// The name of the managed HSM Pool.
+	// The name of the resource
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Properties of the managed HSM
 	Properties ManagedHsmPropertiesResponseOutput `pulumi:"properties"`
 	// SKU details
 	Sku ManagedHsmSkuResponsePtrOutput `pulumi:"sku"`
-	// Metadata pertaining to creation and last modification of the key vault resource.
+	// Azure Resource Manager metadata containing createdBy and modifiedBy information.
 	SystemData SystemDataResponseOutput `pulumi:"systemData"`
-	// Resource tags
+	// Resource tags.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The resource type of the managed HSM Pool.
+	// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -137,37 +137,37 @@ func (ManagedHsmState) ElementType() reflect.Type {
 }
 
 type managedHsmArgs struct {
-	// Managed service identity (system assigned and/or user assigned identities)
+	// Managed service identity
 	Identity *ManagedServiceIdentity `pulumi:"identity"`
-	// The supported Azure location where the managed HSM Pool should be created.
+	// The geo-location where the resource lives
 	Location *string `pulumi:"location"`
-	// Name of the managed HSM Pool
+	// The name of the managed HSM Pool.
 	Name *string `pulumi:"name"`
 	// Properties of the managed HSM
 	Properties *ManagedHsmProperties `pulumi:"properties"`
-	// Name of the resource group that contains the managed HSM pool.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName string `pulumi:"resourceGroupName"`
 	// SKU details
 	Sku *ManagedHsmSku `pulumi:"sku"`
-	// Resource tags
+	// Resource tags.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 // The set of arguments for constructing a ManagedHsm resource.
 type ManagedHsmArgs struct {
-	// Managed service identity (system assigned and/or user assigned identities)
+	// Managed service identity
 	Identity ManagedServiceIdentityPtrInput
-	// The supported Azure location where the managed HSM Pool should be created.
+	// The geo-location where the resource lives
 	Location pulumi.StringPtrInput
-	// Name of the managed HSM Pool
+	// The name of the managed HSM Pool.
 	Name pulumi.StringPtrInput
 	// Properties of the managed HSM
 	Properties ManagedHsmPropertiesPtrInput
-	// Name of the resource group that contains the managed HSM pool.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName pulumi.StringInput
 	// SKU details
 	Sku ManagedHsmSkuPtrInput
-	// Resource tags
+	// Resource tags.
 	Tags pulumi.StringMapInput
 }
 
@@ -213,17 +213,17 @@ func (o ManagedHsmOutput) AzureApiVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ManagedHsm) pulumi.StringOutput { return v.AzureApiVersion }).(pulumi.StringOutput)
 }
 
-// Managed service identity (system assigned and/or user assigned identities)
+// Managed service identity
 func (o ManagedHsmOutput) Identity() ManagedServiceIdentityResponsePtrOutput {
 	return o.ApplyT(func(v *ManagedHsm) ManagedServiceIdentityResponsePtrOutput { return v.Identity }).(ManagedServiceIdentityResponsePtrOutput)
 }
 
-// The supported Azure location where the managed HSM Pool should be created.
+// The geo-location where the resource lives
 func (o ManagedHsmOutput) Location() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ManagedHsm) pulumi.StringPtrOutput { return v.Location }).(pulumi.StringPtrOutput)
 }
 
-// The name of the managed HSM Pool.
+// The name of the resource
 func (o ManagedHsmOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *ManagedHsm) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -238,17 +238,17 @@ func (o ManagedHsmOutput) Sku() ManagedHsmSkuResponsePtrOutput {
 	return o.ApplyT(func(v *ManagedHsm) ManagedHsmSkuResponsePtrOutput { return v.Sku }).(ManagedHsmSkuResponsePtrOutput)
 }
 
-// Metadata pertaining to creation and last modification of the key vault resource.
+// Azure Resource Manager metadata containing createdBy and modifiedBy information.
 func (o ManagedHsmOutput) SystemData() SystemDataResponseOutput {
 	return o.ApplyT(func(v *ManagedHsm) SystemDataResponseOutput { return v.SystemData }).(SystemDataResponseOutput)
 }
 
-// Resource tags
+// Resource tags.
 func (o ManagedHsmOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ManagedHsm) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The resource type of the managed HSM Pool.
+// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 func (o ManagedHsmOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *ManagedHsm) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

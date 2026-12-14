@@ -14,9 +14,9 @@ import (
 
 // The key resource.
 //
-// Uses Azure REST API version 2024-11-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
+// Uses Azure REST API version 2026-02-01. In version 2.x of the Azure Native provider, it used API version 2023-02-01.
 //
-// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-12-01-preview, 2025-05-01, 2026-02-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
+// Other available API versions: 2023-02-01, 2023-07-01, 2024-04-01-preview, 2024-11-01, 2024-12-01-preview, 2025-05-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native keyvault [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 type Key struct {
 	pulumi.CustomResourceState
 
@@ -35,17 +35,19 @@ type Key struct {
 	KeyUriWithVersion pulumi.StringOutput `pulumi:"keyUriWithVersion"`
 	// The type of the key. For valid values, see JsonWebKeyType.
 	Kty pulumi.StringPtrOutput `pulumi:"kty"`
-	// Azure location of the key vault resource.
+	// The supported Azure location where the managed HSM Pool should be created.
 	Location pulumi.StringOutput `pulumi:"location"`
-	// Name of the key vault resource.
+	// The name of the resource
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Key release policy in response. It will be used for both output and input. Omitted if empty
 	ReleasePolicy KeyReleasePolicyResponsePtrOutput `pulumi:"releasePolicy"`
 	// Key rotation policy in response. It will be used for both output and input. Omitted if empty
 	RotationPolicy RotationPolicyResponsePtrOutput `pulumi:"rotationPolicy"`
-	// Tags assigned to the key vault resource.
+	// Azure Resource Manager metadata containing createdBy and modifiedBy information.
+	SystemData SystemDataResponseOutput `pulumi:"systemData"`
+	// Resource tags
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// Resource type of the key vault resource.
+	// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -153,29 +155,29 @@ func (KeyState) ElementType() reflect.Type {
 }
 
 type keyArgs struct {
-	// The name of the key to be created. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+	// The name of the key to be retrieved.
 	KeyName *string `pulumi:"keyName"`
 	// The properties of the key to be created.
 	Properties KeyProperties `pulumi:"properties"`
-	// The name of the resource group which contains the specified key vault.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName string `pulumi:"resourceGroupName"`
 	// The tags that will be assigned to the key.
 	Tags map[string]string `pulumi:"tags"`
-	// The name of the key vault which contains the key to be created.
+	// The name of the vault which contains the key to be retrieved.
 	VaultName string `pulumi:"vaultName"`
 }
 
 // The set of arguments for constructing a Key resource.
 type KeyArgs struct {
-	// The name of the key to be created. The value you provide may be copied globally for the purpose of running the service. The value provided should not include personally identifiable or sensitive information.
+	// The name of the key to be retrieved.
 	KeyName pulumi.StringPtrInput
 	// The properties of the key to be created.
 	Properties KeyPropertiesInput
-	// The name of the resource group which contains the specified key vault.
+	// The name of the resource group. The name is case insensitive.
 	ResourceGroupName pulumi.StringInput
 	// The tags that will be assigned to the key.
 	Tags pulumi.StringMapInput
-	// The name of the key vault which contains the key to be created.
+	// The name of the vault which contains the key to be retrieved.
 	VaultName pulumi.StringInput
 }
 
@@ -255,12 +257,12 @@ func (o KeyOutput) Kty() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringPtrOutput { return v.Kty }).(pulumi.StringPtrOutput)
 }
 
-// Azure location of the key vault resource.
+// The supported Azure location where the managed HSM Pool should be created.
 func (o KeyOutput) Location() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.Location }).(pulumi.StringOutput)
 }
 
-// Name of the key vault resource.
+// The name of the resource
 func (o KeyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
@@ -275,12 +277,17 @@ func (o KeyOutput) RotationPolicy() RotationPolicyResponsePtrOutput {
 	return o.ApplyT(func(v *Key) RotationPolicyResponsePtrOutput { return v.RotationPolicy }).(RotationPolicyResponsePtrOutput)
 }
 
-// Tags assigned to the key vault resource.
+// Azure Resource Manager metadata containing createdBy and modifiedBy information.
+func (o KeyOutput) SystemData() SystemDataResponseOutput {
+	return o.ApplyT(func(v *Key) SystemDataResponseOutput { return v.SystemData }).(SystemDataResponseOutput)
+}
+
+// Resource tags
 func (o KeyOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Resource type of the key vault resource.
+// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
 func (o KeyOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *Key) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
